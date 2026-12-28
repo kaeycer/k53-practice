@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: 'Overpass', system-ui, -apple-system, sans-serif;
+
+  --color-asphalt: #2b2d31;
+  --color-asphalt-deep: #1e2024;
+  --color-sign-red: #c8102e;
+  --color-sign-red-hover: #a90d27;
+  --color-road-yellow: #f2c200;
+  --color-info-blue: #1f5fbf;
+
+  --color-bg: var(--k53-bg);
+  --color-surface: var(--k53-surface);
+  --color-surface-2: var(--k53-surface-2);
+  --color-ink: var(--k53-ink);
+  --color-muted: var(--k53-muted);
+  --color-line: var(--k53-line);
+  --color-good: var(--k53-good);
+  --color-bad: var(--k53-bad);
+}
+
+:root {
+  --k53-bg: #f4f4f1;
+  --k53-surface: #ffffff;
+  --k53-surface-2: #e9eae5;
+  --k53-ink: #17181b;
+  --k53-muted: #5d6168;
+  --k53-line: #dcdcd6;
+  --k53-good: #0f7a3d;
+  --k53-bad: #b3261e;
+}
+
+:root[data-theme='dark'] {
+  --k53-bg: #17181b;
+  --k53-surface: #222428;
+  --k53-surface-2: #1b1c1f;
+  --k53-ink: #f1f1ee;
+  --k53-muted: #a9adb4;
+  --k53-line: #383b41;
+  --k53-good: #4cc27e;
+  --k53-bad: #ff7a70;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  html,
+  body {
+    margin: 0;
+    background-color: var(--k53-bg);
+    color: var(--k53-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #f2c200;
+    outline-offset: 2px;
+  }
+}
+
+.road-stripe {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #f2c200 0 40px, transparent 40px 64px);
+}
+
+@keyframes k53-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: k53-shake 0.24s ease-in-out;
+}
