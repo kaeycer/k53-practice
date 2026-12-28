@@ -111,6 +111,25 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-24 sm:px-6 md:pb-12">
         {children}
+
+        {!isSpeedRun && (
+          <footer className="mt-10 border-t border-line pt-4 text-center">
+            <a
+              href="https://www.jozilabs.tech/"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 py-2 text-xs font-medium text-muted no-underline hover:text-ink"
+            >
+              <span>Developed by</span>
+              {/* Masked so the logo follows the text colour in light and dark themes */}
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-[91px] bg-current [mask:url(/jozilabs-word.png)_center/contain_no-repeat]"
+              />
+              <span className="sr-only">JoziLabs</span>
+            </a>
+          </footer>
+        )}
       </main>
 
       {/* Mobile Bottom Tab Bar */}
