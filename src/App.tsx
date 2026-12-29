@@ -7,10 +7,12 @@ import { MockSessionView } from './features/mock/MockSessionView';
 import { MockView } from './features/mock/MockView';
 import { PracticeView } from './features/practice/PracticeView';
 import { SpeedRunView } from './features/practice/SpeedRunView';
+import { useSeo } from './hooks/useSeo';
 import { useThemeSync } from './hooks/useTheme';
 
 function AppRoutes() {
   useThemeSync();
+  useSeo();
 
   return (
     <AppShell>
